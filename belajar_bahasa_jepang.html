@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NihongoMaster - Belajar Bahasa Jepang Keren</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Root Variables & Reset --- */
+        :root {
+            --primary: #ff4757;
+            --secondary: #2f3542;
+            --accent: #ffa502;
+            --bg-dark: #0f111a;
+            --card-bg: rgba(255, 255, 255, 0.07);
+            --text-light: #ffffff;
+            --text-gray: #a4b0be;
+            --glow: 0 0 20px rgba(255, 71, 87, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Efek Bling-Bling Latar Belakang --- */
+        .bling-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1e1f29, #0f111a);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: blink 3s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 10px #fff, 0 0 20px var(--primary); }
+        }
+
+        /* --- Navbar --- */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(15, 17, 26, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 100;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: var(--glow);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+            text-shadow: var(--glow);
+        }
+
+        /* --- Fitur Pencarian di Navbar --- */
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input {
+            padding: 8px 35px 8px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            outline: none;
+            transition: 0.3s;
+            width: 200px;
+        }
+
+        .search-box input:focus {
+            width: 280px;
+            border-color: var(--primary);
+            box-shadow: var(--glow);
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-box button:hover {
+            color: var(--primary);
+        }
+
+        .btn-auth {
+            background: linear-gradient(45deg, var(--primary), #ff6b81);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--glow);
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-auth:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 25px rgba(255, 71, 87, 0.8);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 100px 5% 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+            text-shadow: var(--glow);
+        }
+
+        .hero-content p {
+            color: var(--text-gray);
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-main {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), #ff6b81);
+            color: white;
+            box-shadow: var(--glow);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 71, 87, 0.8);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 15px rgba(255, 165, 2, 0.5);
+            background: rgba(255, 165, 2, 0.05);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 80%;
+            max-width: 450px;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(255, 71, 87, 0.3));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- Fitur / Materi Cards --- */
+        .materi {
+            padding: 60px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+            box-shadow: var(--glow);
+        }
+
+        .grid-materi {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.4s;
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: var(--glow), inset 0 0 20px rgba(255, 71, 87, 0.1);
+        }
+
+        .card-icon {
+            font-size: 45px;
+            color: var(--accent);
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .card:hover .card-icon {
+            transform: rotateY(180deg);
+            color: var(--primary);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .btn-card {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .card:hover .btn-card {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: var(--glow);
+        }
+
+        /* --- Footer / Created By --- */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 5%;
+            text-align: center;
+            background: #0a0b10;
+            margin-top: 60px;
+        }
+
+        .created-by {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--text-light);
+        }
+
+        .created-by span {
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(255, 165, 2, 0.6);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* --- Modal Pop-up (Login & Daftar) --- */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.4s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: #151824;
+            border: 2px solid var(--primary);
+            box-shadow: var(--glow);
+            border-radius: 25px;
+            padding: 40px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            transform: scale(0.7);
+            transition: 0.4s ease;
+            text-align: center;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 25px;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        .modal h2 {
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .modal h2 span {
+            color: var(--primary);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: var(--glow);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(45deg, var(--primary), #ff6b81);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--glow);
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 71, 87, 0.8);
+        }
+
+        .divider {
+            margin: 20px 0;
+            color: var(--text-gray);
+            position: relative;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+
+        .btn-google {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: white;
+            color: #222;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-google:hover {
+            background: #f1f1f1;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .switch-form {
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .switch-form a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- Notifikasi Keren --- */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            right: 30px;
+            background: linear-gradient(45deg, #2ed573, #7bed9f);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(46, 213, 115, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            z-index: 2000;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .toast.show {
+            bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bling-background" id="blingBg"></div>
+
+    <header>
+        <a href="#" class="logo" onclick="showToast('Beranda di-refresh!')"><i class="fa-solid fa-torii-gate"></i> Nihongo<span>Master</span></a>
+        
+        <nav>
+            <a href="#" class="nav-link active" onclick="changeActiveNav(this)">Home</a>
+            <a href="#materi" class="nav-link" onclick="changeActiveNav(this)">Materi</a>
+            <a href="#" class="nav-link" onclick="showToast('Fitur Komunitas segera hadir!')">Komunitas</a>
+            <a href="#" class="nav-link" onclick="showToast('Fitur Event & Kuis sedang dipersiapkan!')">Kuis</a>
+            
+            <form class="search-box" onsubmit="handleSearch(event)">
+                <input type="text" id="searchInput" placeholder="Cari materi, kanji...">
+                <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+
+            <button class="btn-auth" onclick="toggleModal('login')">Masuk / Daftar</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Kuasai Bahasa Jepang <br>Dengan Cara <span>Lebih Keren!</span></h1>
+            <p>Belajar Hiragana, Katakana, Kanji, hingga Tata Bahasa (Bunpou) jadi jauh lebih interaktif, seru, dan mudah dipahami bersama ribuan pembelajar lainnya.</p>
+            <div class="hero-btns">
+                <button class="btn-main btn-primary" onclick="toggleModal('register')"><i class="fa-solid fa-rocket"></i> Mulai Belajar Gratis</button>
+                <button class="btn-main btn-outline" onclick="scrollToMateri()"><i class="fa-solid fa-book-open"></i> Lihat Kurikulum</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://raw.githubusercontent.com/otakustay/anime-girls/master/assets/avatar.png" alt="Anime Mascot" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1998/1998633.png'">
+        </div>
+    </section>
+
+    <section class="materi" id="materi">
+        <h2 class="section-title">Pilih Jalur Belajarmu</h2>
+        <div class="grid-materi">
+            
+            <div class="card" onclick="clickCard('Huruf Dasar Kana (Hiragana & Katakana)')">
+                <div class="card-icon"><i class="fa-solid fa-gopuram"></i></div>
+                <h3>Kana Dasar</h3>
+                <p>Langkah awal menguasai sistem penulisan Jepang asli beserta cara baca dan goresannya.</p>
+                <button class="btn-card">Buka Materi</button>
+            </div>
+
+            <div class="card" onclick="clickCard('Kosakata Harian (Vocabulary)')">
+                <div class="card-icon"><i class="fa-solid fa-comments"></i></div>
+                <h3>Kosakata Harian</h3>
+                <p>Ribuan vocab populer yang sering dipakai di Anime, Manga, dan percakapan sehari-hari.</p>
+                <button class="btn-card">Buka Materi</button>
+            </div>
+
+            <div class="card" onclick="clickCard('Tantangan Kanji N5 - N1')">
+                <div class="card-icon"><i class="fa-solid fa-brush"></i></div>
+                <h3>Master Kanji</h3>
+                <p>Takut melihat Kanji? Di sini kamu akan belajar trik mengingat Kanji lewat cerita visual seru.</p>
+                <button class="btn-card">Buka Materi</button>
+            </div>
+
+            <div class="card" onclick="clickCard('Tata Bahasa (Grammar/Bunpou)')">
+                <div class="card-icon"><i class="fa-solid fa-gears"></i></div>
+                <h3>Tata Bahasa</h3>
+                <p>Pahami struktur kalimat formal dan informal agar kamu bisa mengobrol layaknya orang lokal.</p>
+                <button class="btn-card">Buka Materi</button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="created-by">Created By <span>Akzaズカ</span></div>
+    </footer>
+
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            
+            <div id="loginFormSection">
+                <h2>Log<span>in</span> Akun</h2>
+                <form onsubmit="handleAuthSubmit(event, 'Login Berhasil! Selamat datang kembali.')">
+                    <div class="input-group">
+                        <label>Email atau Username</label>
+                        <input type="text" placeholder="Masukkan email Anda" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Masukkan password" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Masuk Sekarang</button>
+                </form>
+                <div class="divider">atau</div>
+                <button class="btn-google" onclick="handleGoogleLogin()">
+                    <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" alt="Google" width="20"> Masuk lewat Gmail
+                </button>
+                <div class="switch-form">
+                    Belum punya akun? <a href="#" onclick="switchForm('register')">Daftar Akun</a>
+                </div>
+            </div>
+
+            <div id="registerFormSection" style="display: none;">
+                <h2>Daf<span>tar</span> Akun</h2>
+                <form onsubmit="handleAuthSubmit(event, 'Pendaftaran Berhasil! Akun Anda sudah siap.')">
+                    <div class="input-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" placeholder="Nama Anda" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Alamat Email</label>
+                        <input type="email" placeholder="contoh@gmail.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Buat Password</label>
+                        <input type="password" placeholder="Minimal 6 karakter" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Daftar Akun</button>
+                </form>
+                <div class="divider">atau</div>
+                <button class="btn-google" onclick="handleGoogleLogin()">
+                    <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" alt="Google" width="20"> Daftar lewat Gmail
+                </button>
+                <div class="switch-form">
+                    Sudah punya akun? <a href="#" onclick="switchForm('login')">Login Akun</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i> <span id="toastText">Aksi Berhasil!</span>
+    </div>
+
+    <script>
+        // 1. Membuat Efek Bling-Bling (Bintang Gemerlap) secara Otomatis
+        const bg = document.getElementById('blingBg');
+        const starCount = 80;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            
+            // Mengatur posisi acak
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            
+            // Mengatur ukuran acak
+            const size = Math.random() * 4 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            
+            // Mengatur delay animasi acak agar berkedip bergantian
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = Math.random() * 3 + 2 + 's';
+
+            bg.appendChild(star);
+        }
+
+        // 2. Fungsi Menampilkan Toast Notification Kreatif
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+            
+            toastText.innerText = message;
+            
+            if(!isSuccess) {
+                toast.style.background = "linear-gradient(45deg, #ff4757, #ff6b81)";
+                toast.style.boxShadow = "0 10px 30px rgba(255, 71, 87, 0.4)";
+                toast.querySelector('i').className = "fa-solid fa-circle-exclamation";
+            } else {
+                toast.style.background = "linear-gradient(45deg, #2ed573, #7bed9f)";
+                toast.style.boxShadow = "0 10px 30px rgba(46, 213, 115, 0.4)";
+                toast.querySelector('i').className = "fa-solid fa-circle-check";
+            }
+
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // 3. Fungsi Tombol Pencarian agar Bisa Dipencet dan Merespon Input
+        function handleSearch(event) {
+            event.preventDefault();
+            const query = document.getElementById('searchInput').value;
+            if (query.trim() === "") {
+                showToast("Ketikkan sesuatu terlebih dahulu untuk mencari!", false);
+            } else {
+                showToast(`Mencari materi: "${query}"... Hasil pencarian ditemukan!`);
+            }
+        }
+
+        // 4. Navigasi Aktif Otomatis saat Di-klik
+        function changeActiveNav(element) {
+            document.querySelectorAll('.nav-link').forEach(nav => nav.classList.remove('active'));
+            element.classList.add('active');
+            showToast(`Membuka halaman ${element.innerText}`);
+        }
+
+        // 5. Scroll Halus ke Bagian Materi
+        function scrollToMateri() {
+            document.getElementById('materi').scrollIntoView({ behavior: 'smooth' });
+            showToast("Menampilkan Menu Materi");
+        }
+
+        // 6. Respon Tombol Card Pembelajaran saat Dipencet
+        function clickCard(materiName) {
+            showToast(`Membuka Modul: ${materiName}. Selamat Belajar! 🎉`);
+        }
+
+        // 7. Pengaturan Buka & Tutup Modal Login/Daftar
+        const modal = document.getElementById('authModal');
+        const loginSection = document.getElementById('loginFormSection');
+        const registerSection = document.getElementById('registerFormSection');
+
+        function toggleModal(type) {
+            modal.classList.add('active');
+            switchForm(type);
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        function switchForm(type) {
+            if (type === 'login') {
+                loginSection.style.display = 'block';
+                registerSection.style.display = 'none';
+            } else {
+                loginSection.style.display = 'none';
+                registerSection.style.display = 'block';
+            }
+        }
+
+        // Menutup modal jika pengguna mengklik area luar kotak modal
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // 8. Fungsi saat Form Login / Daftar Disubmit
+        function handleAuthSubmit(event, successMessage) {
+            event.preventDefault();
+            closeModal();
+            showToast(successMessage);
+        }
+
+        // 9. Fungsi Tombol Login Menggunakan Gmail
+        function handleGoogleLogin() {
+            closeModal();
+            showToast("Menghubungkan ke Akun Gmail... Login Google Berhasil! 🌐");
+        }
+    </script>
+</body>
+</html>
